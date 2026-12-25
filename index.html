@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VERITAS ARENA • Jev × Laya</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid-bg"></div></div>
+
+<header class="hero">
+  <div class="selo">SIMULADOR DIDÁTICO • NENHUMA API É CHAMADA</div>
+  <h1>VERITAS <span>ARENA</span></h1>
+  <p>Mesma notícia, dois modelos de decisão. Três tentativas de análise para cada um. Quem acerta, com quanta confiança, em quanto tempo e gastando quantos tokens?</p>
+  <div class="hero-stats">
+    <div><strong id="statRodadas">0</strong><span>análises feitas</span></div>
+    <div><strong>3</strong><span>tentativas por modelo</span></div>
+    <div><strong>R$ 0,00</strong><span>custo desta simulação</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="glass entrada">
+    <div class="entrada-topo">
+      <h2>📰 Cole a notícia ou mensagem recebida</h2>
+      <span id="contador" class="contador">0 tokens estimados</span>
+    </div>
+    <textarea id="noticia" rows="5" placeholder="Cole aqui o texto que você quer verificar...">URGENTE!!! Compartilhe antes que apaguem: governo esconde cura milagrosa e vai bloquear seu dinheiro amanhã. Nenhuma emissora mostra isso!!!</textarea>
+    <div class="exemplos">
+      <button data-ex="URGENTE!!! Compartilhe antes que apaguem: governo esconde cura milagrosa e vai bloquear seu dinheiro amanhã. Nenhuma emissora mostra isso!!!">🚨 Boato clássico</button>
+      <button data-ex="Segundo a Prefeitura, a campanha de vacinação começa segunda-feira nas unidades de saúde. Dados da Secretaria Municipal indicam cobertura de 82% no ano passado, e o calendário oficial foi publicado no diário do município.">🏛️ Notícia com fonte</button>
+      <button data-ex="Estudo de universidade brasileira com 2.400 participantes, publicado em revista científica, aponta redução de 18% nos casos após o programa. Pesquisadores pedem cautela e mais testes.">🔬 Estudo científico</button>
+      <button data-ex="Você não vai acreditar: famoso revela segredo chocante para ganhar dinheiro grátis sem sair de casa. Clique agora, vagas acabando!!!">💸 Golpe / clickbait</button>
+      <button data-ex="A feira do bairro acontece neste sábado, das 8h às 14h, na praça central, com produtores locais e feira de artesanato.">🌽 Fato simples</button>
+    </div>
+    <div class="acoes">
+      <button id="btnJev" class="btn btn-jev">▶ Analisar com JEV<small>nuvem • calibrado de fábrica</small></button>
+      <button id="btnAmbos" class="btn btn-ambos">⚔️ DUELO<small>os dois, lado a lado</small></button>
+      <button id="btnLaya" class="btn btn-laya">▶ Analisar com LAYA<small>local • precisa calibrar</small></button>
+    </div>
+    <p class="aviso">⚠️ Isto é um <b>simulador</b>: as decisões vêm de regras de sinais textuais no JavaScript, não dos modelos reais. Serve para comparar os <b>conceitos</b>: velocidade, tokens, custo e calibragem.</p>
+  </section>
+
+  <section class="arena">
+    <article class="glass painel painel-jev" id="painelJev">
+      <div class="painel-topo"><div><h3>JEV</h3><span>nuvem do fornecedor • US$ 0,042 / 1M tokens</span></div><div class="status" id="statusJev">aguardando</div></div>
+      <div class="veredito" id="vereditoJev">—</div>
+      <div class="confianca-linha"><span>Confiança</span><b id="confJev">—</b></div>
+      <div class="barra"><i id="barraJev"></i></div>
+      <div class="fases" id="fasesJev"></div>
+      <div class="metricas">
+        <div><span>⏱ Velocidade</span><strong id="tempoJev">—</strong></div>
+        <div><span>🧩 Tokens</span><strong id="tokensJev">—</strong></div>
+        <div><span>💲 Custo</span><strong id="custoJev">—</strong></div>
+      </div>
+      <p class="leitura" id="leituraJev">Clique em Analisar com JEV para ver as 3 tentativas.</p>
+    </article>
+
+    <div class="vs">VS</div>
+
+    <article class="glass painel painel-laya" id="painelLaya">
+      <div class="painel-topo"><div><h3>LAYA</h3><span>na sua máquina • multilingual • T = 1,8</span></div><div class="status" id="statusLaya">aguardando</div></div>
+      <div class="veredito" id="vereditoLaya">—</div>
+      <div class="confianca-linha"><span>Confiança calibrada</span><b id="confLaya">—</b></div>
+      <div class="barra"><i id="barraLaya"></i></div>
+      <div class="fases" id="fasesLaya"></div>
+      <div class="metricas">
+        <div><span>⏱ Velocidade</span><strong id="tempoLaya">—</strong></div>
+        <div><span>🧩 Tokens</span><strong id="tokensLaya">—</strong></div>
+        <div><span>💲 Custo</span><strong id="custoLaya">—</strong></div>
+      </div>
+      <p class="leitura" id="leituraLaya">Clique em Analisar com LAYA para ver as 3 tentativas.</p>
+    </article>
+  </section>
+
+  <section class="glass sinais-card">
+    <h2>🔎 Sinais encontrados no texto</h2>
+    <div id="sinais" class="sinais"><span class="chip neutro">rode uma análise para ver os sinais</span></div>
+    <p class="dica">Sinais de boato empurram para FAKE. Fonte nomeada, dado verificável e cautela empurram para VERDADEIRA. Nenhum sinal sozinho decide: é o conjunto que conta.</p>
+  </section>
+
+  <section class="glass historico-card">
+    <div class="entrada-topo"><h2>🏁 Histórico do duelo</h2><button id="btnLimpar" class="limpar">Limpar</button></div>
+    <table>
+      <thead><tr><th>Texto</th><th>Modelo</th><th>Veredito</th><th>Confiança</th><th>Tempo</th><th>Tokens</th><th>Custo</th></tr></thead>
+      <tbody id="historico"></tbody>
+    </table>
+  </section>
+
+  <footer>VERITAS ARENA • exercício didático UNIPÊ • Jev e Laya simulados, nenhuma notícia sai do seu navegador</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
